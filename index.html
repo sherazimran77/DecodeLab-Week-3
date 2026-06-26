@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Console — Daily Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="console">
+
+    <!-- LEFT: Progress Overview -->
+    <section class="panel panel-left">
+      <p class="eyebrow">Focus Console</p>
+      <h1 class="title">Today's<br>Momentum</h1>
+
+      <div class="dial-wrap">
+        <svg class="dial" viewBox="0 0 200 200">
+          <circle class="dial-track" cx="100" cy="100" r="84"></circle>
+          <circle id="dialProgress" class="dial-progress" cx="100" cy="100" r="84"></circle>
+        </svg>
+        <div class="dial-center">
+          <span id="dialPercent" class="dial-percent">0%</span>
+          <span class="dial-label">complete</span>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span id="doneCount" class="stat-num">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span id="totalCount" class="stat-num">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span id="streakCount" class="stat-num">0</span>
+          <span class="stat-label">Streak</span>
+        </div>
+      </div>
+
+      <p id="statusLine" class="status-line">Flip a switch to begin.</p>
+    </section>
+
+    <!-- RIGHT: Habit List + Add Form -->
+    <section class="panel panel-right">
+      <div class="panel-header">
+        <h2>Habit Switches</h2>
+        <button id="resetBtn" class="ghost-btn" title="Reset all switches">Reset</button>
+      </div>
+
+      <ul id="habitList" class="habit-list">
+        <!-- habit rows injected by JS -->
+      </ul>
+
+      <form id="addForm" class="add-form">
+        <input
+          id="addInput"
+          type="text"
+          placeholder="Add a new habit… e.g. Read 10 pages"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <button type="submit" class="primary-btn">
+          <span>Add</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+      <p id="formHint" class="form-hint"></p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
